@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Administration du site</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;margin:0;background:#f3f5f3;color:#0d0f0e}
+main{max-width:820px;margin:0 auto;padding:1rem 1rem 6rem}
+h1{font-size:1.4rem}
+h2{font-size:1.05rem;margin:1.6rem 0 .4rem;text-transform:uppercase;letter-spacing:.04em}
+.card{background:#fff;border:1px solid #dce1dd;border-radius:6px;padding:1rem;margin:.8rem 0}
+label{display:block;font-weight:600;margin:.7rem 0 .2rem}
+input,textarea{width:100%;font:inherit;padding:.6rem;border:1px solid #aab;border-radius:4px;box-sizing:border-box;margin-bottom:.4rem}
+textarea{min-height:2.8rem;resize:vertical}
+button{font:inherit;font-weight:600;padding:.7rem 1.2rem;border:0;border-radius:4px;background:#0d0f0e;color:#fff;cursor:pointer}
+button.alt{background:#fff;color:#0d0f0e;border:1px solid #0d0f0e}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #dce1dd;padding:.8rem 1rem;display:flex;gap:1rem;align-items:center;justify-content:center}
+#msg{font-weight:600}.big{font-size:3.4rem;font-weight:700;margin:0;line-height:1}
+small,.hint{color:#56605a}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Administration du site</h1>
+
+<div id="login" class="card" hidden>
+  <h2>Connexion</h2>
+  <small>Ces informations restent uniquement dans votre navigateur.</small>
+  <label for="u">Compte GitHub</label><input id="u" autocomplete="off">
+  <label for="r">Nom du dépôt</label><input id="r" autocomplete="off">
+  <label for="t">Jeton d’accès GitHub</label><input id="t" type="password" autocomplete="off">
+  <p><button id="go">Se connecter</button></p>
+</div>
+
+<div id="app" hidden>
+  <div class="tabs">
+    <button data-tab="stats">Visites</button>
+    <button class="alt" data-tab="texts">Textes</button>
+    <button class="alt" data-tab="set">Réglages</button>
+    <button class="alt" id="out">Se déconnecter</button>
+  </div>
+
+  <div id="p_stats" class="card">
+    <h2>Nombre de visites</h2>
+    <p class="big" id="big">–</p>
+    <p id="sn" class="hint"></p>
+    <p><a id="dash" href="#" target="_blank" rel="noopener">Ouvrir le détail des statistiques</a></p>
+  </div>
+
+  <div id="p_texts" hidden>
+    <p class="hint">Modifiez les textes puis cliquez sur « Enregistrer ». Le site est mis à jour en 1 à 2 minutes.</p>
+    <div id="texts"></div>
+  </div>
+
+  <div id="p_set" class="card" hidden>
+    <h2>Réglages</h2>
+    <label for="tel">Numéro de téléphone</label><input id="tel" placeholder="02 00 00 00 00">
+    <label for="email">Adresse e-mail</label><input id="email" placeholder="contact@votre-site.fr">
+    <label for="goat">Code GoatCounter (compteur de visites)</label><input id="goat" placeholder="votre-code">
+    <small>Si votre adresse GoatCounter est https://<b>exemple</b>.goatcounter.com, le code est « exemple ».</small>
+  </div>
+</div>
+</main>
+
+<div class="bar" id="bar" hidden><button id="save">Enregistrer</button><span id="msg" role="status"></span></div>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var cfg=JSON.parse(localStorage.getItem('cfg')||'{}'),C={texts:{},settings:{}},sha=null;
+var G={header:'En-tête',hero:'Accueil',presentation:'Présentation',services:'Nos services',why:'Pourquoi nous choisir',methode:'Façon de travailler',zone:'Zone d’intervention',realisations:'Réalisations',contact:'Contact',footer:'Pied de page',section:'Autres textes'};
+
+function api(m,b){return fetch('https://api.github.com/repos/'+cfg.u+'/'+cfg.r+'/contents/content.json',{method:m,headers:{Authorization:'Bearer '+cfg.t,Accept:'application/vnd.github+json'},body:b?JSON.stringify(b):undefined});}
+function say(t){$('msg').textContent=t}
+function show(app){$('login').hidden=app;$('app').hidden=!app;$('bar').hidden=!app;}
+function tab(n){['stats','texts','set'].forEach(function(x){$('p_'+x).hidden=x!==n});}
+
+document.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){tab(b.dataset.tab)}});
+$('go').onclick=function(){cfg={u:$('u').value.trim(),r:$('r').value.trim(),t:$('t').value.trim()};localStorage.setItem('cfg',JSON.stringify(cfg));load();};
+$('out').onclick=function(){localStorage.removeItem('cfg');location.reload();};
+$('save').onclick=save;
+
+async function load(){
+  if(!cfg.t){show(false);return;}
+  say('Chargement…');
+  var r=await api('GET');
+  if(!r.ok){say('');alert('Connexion impossible ('+r.status+'). Vérifiez le compte, le nom du dépôt et le jeton.');show(false);return;}
+  var j=await r.json();sha=j.sha;
+  C=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))));
+  C.texts=C.texts||{};C.settings=C.settings||{};
+  var h=await (await fetch('index.html?'+Date.now())).text();
+  build(new DOMParser().parseFromString(h,'text/html'));
+  $('tel').value=C.settings.tel||'';$('email').value=C.settings.email||'';$('goat').value=C.settings.goat||'';
+  show(true);tab('stats');say('');stats();
+}
+
+function build(doc){
+  var box=$('texts'),last='';box.innerHTML='';
+  doc.querySelectorAll('[data-k]').forEach(function(e){
+    var g=e.closest('header,section,footer,.hero');
+    var id=g?(g.id||Array.prototype.find.call(g.classList,function(c){return G[c]})||g.tagName.toLowerCase()):'section';
+    var name=G[id]||'Autres textes';
+    if(name!==last){var h=document.createElement('h2');h.textContent=name;box.appendChild(h);last=name;}
+    var c=e.cloneNode(true);c.querySelectorAll('br').forEach(function(b){b.replaceWith('\n')});
+    var def=c.textContent,k=e.dataset.k,t=document.createElement('textarea');
+    t.dataset.k=k;t.dataset.d=def;t.value=C.texts[k]!=null?C.texts[k]:def;t.rows=Math.max(1,Math.ceil(t.value.length/80));
+    t.setAttribute('aria-label',name);box.appendChild(t);
+  });
+}
+
+async function save(){
+  say('Enregistrement…');
+  var T={};document.querySelectorAll('#texts textarea').forEach(function(t){if(t.value!==t.dataset.d)T[t.dataset.k]=t.value;});
+  C.texts=T;C.settings={tel:$('tel').value.trim(),email:$('email').value.trim(),goat:$('goat').value.trim()};
+  var b={message:'Mise à jour depuis l’administration',content:btoa(unescape(encodeURIComponent(JSON.stringify(C,null,1))))};
+  if(sha)b.sha=sha;
+  var r=await api('PUT',b);
+  if(r.ok){sha=(await r.json()).content.sha;say('Enregistré. Le site sera à jour dans 1 à 2 minutes.');stats();}
+  else say('Échec ('+r.status+'). '+(r.status===409?'Rechargez la page puis réessayez.':'Vérifiez le jeton.'));
+}
+
+async function stats(){
+  var g=(C.settings.goat||'').trim();$('big').textContent='–';
+  if(!g){$('sn').textContent='Renseignez votre code GoatCounter dans l’onglet Réglages pour voir les visites.';$('dash').hidden=true;return;}
+  $('dash').hidden=false;$('dash').href='https://'+g+'.goatcounter.com';
+  try{var j=await (await fetch('https://'+g+'.goatcounter.com/counter/TOTAL.json')).json();$('big').textContent=j.count;$('sn').textContent='visites au total depuis la mise en place du compteur.';}
+  catch(e){$('sn').textContent='Compteur indisponible : dans GoatCounter, cochez « Allow adding visitor counts on your website » (Settings).';}
+}
+
+$('u').value=cfg.u||'';$('r').value=cfg.r||'';
+load();
+</script>
+</body>
+</html>
