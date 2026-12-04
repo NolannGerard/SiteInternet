@@ -141,6 +141,10 @@ select{font:inherit;padding:.7rem .8rem;border:1px solid var(--line);background:
 .js .rv{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.js .rv,.js .hero .wrap>*{opacity:1!important;transform:none!important;transition:none!important;animation:none!important}.hero svg.bg{transform:none}html{scroll-behavior:auto}}
+.ph{display:block}
+.logo .ph{height:34px;width:auto}
+.card .ph{width:100%;aspect-ratio:15/8;object-fit:cover}
+.gallery .ph{width:100%;aspect-ratio:30/22;object-fit:cover}
 </style>
 <script>document.documentElement.className+=' js'</script>
 </head>
@@ -149,7 +153,7 @@ select{font:inherit;padding:.7rem .8rem;border:1px solid var(--line);background:
 <a class="skip" data-k="k1" href="#accueil">Aller au contenu</a>
 <header>
 <div class="wrap">
-<a class="logo" href="#accueil"><i></i><span data-k="k2">EURL Droniou David</span></a>
+<a class="logo" href="#accueil"><i data-img="logo"></i><span data-k="k2">EURL Droniou David</span></a>
 <nav aria-label="Navigation principale" id="nav">
 <a data-k="k3" href="#accueil">Accueil</a>
 <a data-k="k4" href="#presentation">Présentation</a>
@@ -162,7 +166,7 @@ select{font:inherit;padding:.7rem .8rem;border:1px solid var(--line);background:
 </div>
 </header>
 <main>
-<div class="hero" id="accueil">
+<div class="hero" data-img="hero" id="accueil">
 <svg aria-hidden="true" class="bg" viewbox="0 0 400 260"><g fill="none" stroke="#F4F3F0" stroke-width="6"><path d="M20 230h360"></path><rect height="40" rx="18" width="160" x="60" y="180"></rect><path d="M110 180v-40h70v40M170 140l80-70 70 50M320 120l30 50-40 20"></path></g></svg>
 <div class="wrap">
 <h1 data-k="k8">EURL Droniou David</h1>
@@ -189,19 +193,19 @@ select{font:inherit;padding:.7rem .8rem;border:1px solid var(--line);background:
 <p class="lead" data-k="k18">Une gamme complète de travaux publics, réalisée avec nos propres engins et nos équipes.</p>
 <div class="cards">
 <article class="card">
-<svg aria-hidden="true" viewbox="0 0 300 160"><rect fill="#1C201E" height="40" width="300" y="120"></rect><path d="M0 120c60-30 120-30 180-10s90 5 120-10v50H0z" fill="#FFFFFF"></path><path d="M40 120l30-50 30 50zM210 120l25-40 25 40z" fill="#4A524E"></path></svg>
+<svg aria-hidden="true" data-img="s1" viewbox="0 0 300 160"><rect fill="#1C201E" height="40" width="300" y="120"></rect><path d="M0 120c60-30 120-30 180-10s90 5 120-10v50H0z" fill="#FFFFFF"></path><path d="M40 120l30-50 30 50zM210 120l25-40 25 40z" fill="#4A524E"></path></svg>
 <div><h3 data-k="k19">Aménagement</h3><p data-k="k20">Accès, plateformes, cours et espaces extérieurs préparés pour recevoir votre projet.</p><a data-k="k21" href="#contact">En savoir +</a></div>
 </article>
 <article class="card">
-<svg aria-hidden="true" viewbox="0 0 300 160"><rect fill="#1C201E" height="50" width="300" y="110"></rect><path d="M60 110h110l-20 30H80z" fill="#FFFFFF"></path><path d="M190 110V50l50-20M190 50l-40 30" fill="none" stroke="#F4F3F0" stroke-width="8"></path></svg>
+<svg aria-hidden="true" data-img="s2" viewbox="0 0 300 160"><rect fill="#1C201E" height="50" width="300" y="110"></rect><path d="M60 110h110l-20 30H80z" fill="#FFFFFF"></path><path d="M190 110V50l50-20M190 50l-40 30" fill="none" stroke="#F4F3F0" stroke-width="8"></path></svg>
 <div><h3 data-k="k22">Terrassement</h3><p data-k="k23">Décapage, fouilles, remblais et nivellement avec une précision de chantier.</p><a data-k="k24" href="#contact">En savoir +</a></div>
 </article>
 <article class="card">
-<svg aria-hidden="true" viewbox="0 0 300 160"><rect fill="#1C201E" height="70" width="300" y="90"></rect><rect fill="#4A524E" height="26" rx="13" width="260" x="20" y="105"></rect><rect fill="#FFFFFF" height="26" rx="13" width="150" x="20" y="105"></rect></svg>
+<svg aria-hidden="true" data-img="s3" viewbox="0 0 300 160"><rect fill="#1C201E" height="70" width="300" y="90"></rect><rect fill="#4A524E" height="26" rx="13" width="260" x="20" y="105"></rect><rect fill="#FFFFFF" height="26" rx="13" width="150" x="20" y="105"></rect></svg>
 <div><h3 data-k="k25">Assainissement</h3><p data-k="k26">Raccordement au tout-à-l’égout, fosses et réseaux, collectifs ou non collectifs.</p><a data-k="k27" href="#contact">En savoir +</a></div>
 </article>
 <article class="card">
-<svg aria-hidden="true" viewbox="0 0 300 160"><rect fill="#1C201E" height="35" width="300" y="125"></rect><path d="M70 125V60h60v65M130 125V90h50v35" fill="#4A524E"></path><path d="M70 60l-12-12h72l10 12" fill="#FFFFFF"></path><path d="M230 125l-10-45 40 25-15 20z" fill="#FFFFFF"></path></svg>
+<svg aria-hidden="true" data-img="s4" viewbox="0 0 300 160"><rect fill="#1C201E" height="35" width="300" y="125"></rect><path d="M70 125V60h60v65M130 125V90h50v35" fill="#4A524E"></path><path d="M70 60l-12-12h72l10 12" fill="#FFFFFF"></path><path d="M230 125l-10-45 40 25-15 20z" fill="#FFFFFF"></path></svg>
 <div><h3 data-k="k28">Démolition</h3><p data-k="k29">Déconstruction contrôlée : précision, sécurité et évacuation des gravats.</p><a data-k="k30" href="#contact">En savoir +</a></div>
 </article>
 </div>
@@ -262,10 +266,10 @@ select{font:inherit;padding:.7rem .8rem;border:1px solid var(--line);background:
 <p class="kicker" data-k="k65">Découvrez nos réalisations</p>
 <h2 class="t" data-k="k66">En images</h2>
 <div class="gallery">
-<figure><svg aria-hidden="true" viewbox="0 0 300 220"><rect fill="#1C201E" height="220" width="300"></rect><rect fill="#4A524E" height="70" width="300" y="150"></rect><rect fill="#FFFFFF" height="40" rx="6" width="180" x="40" y="95"></rect><circle cx="80" cy="145" fill="#1E2328" r="16"></circle><circle cx="180" cy="145" fill="#1E2328" r="16"></circle></svg><figcaption data-k="k67">Convoi exceptionnel</figcaption></figure>
-<figure><svg aria-hidden="true" viewbox="0 0 300 220"><rect fill="#1C201E" height="220" width="300"></rect><path d="M50 220V90h90v130M140 220V130h80v90" fill="#4A524E"></path><path d="M180 130l30-40 30 60z" fill="#FFFFFF"></path></svg><figcaption data-k="k68">Démolition</figcaption></figure>
-<figure><svg aria-hidden="true" viewbox="0 0 300 220"><rect fill="#1C201E" height="220" width="300"></rect><path d="M0 170c80-50 160-50 300 0v50H0z" fill="#FFFFFF"></path><path d="M0 195c100-30 200-30 300 0v25H0z" fill="#4A524E"></path></svg><figcaption data-k="k69">Aménagement</figcaption></figure>
-<figure><svg aria-hidden="true" viewbox="0 0 300 220"><rect fill="#1C201E" height="220" width="300"></rect><rect fill="#4A524E" height="60" width="300" y="160"></rect><path d="M60 160l50-70 40 70zM160 160l40-50 60 50z" fill="#FFFFFF"></path></svg><figcaption data-k="k70">Terrassement</figcaption></figure>
+<figure><svg aria-hidden="true" data-img="g1" viewbox="0 0 300 220"><rect fill="#1C201E" height="220" width="300"></rect><rect fill="#4A524E" height="70" width="300" y="150"></rect><rect fill="#FFFFFF" height="40" rx="6" width="180" x="40" y="95"></rect><circle cx="80" cy="145" fill="#1E2328" r="16"></circle><circle cx="180" cy="145" fill="#1E2328" r="16"></circle></svg><figcaption data-k="k67">Convoi exceptionnel</figcaption></figure>
+<figure><svg aria-hidden="true" data-img="g2" viewbox="0 0 300 220"><rect fill="#1C201E" height="220" width="300"></rect><path d="M50 220V90h90v130M140 220V130h80v90" fill="#4A524E"></path><path d="M180 130l30-40 30 60z" fill="#FFFFFF"></path></svg><figcaption data-k="k68">Démolition</figcaption></figure>
+<figure><svg aria-hidden="true" data-img="g3" viewbox="0 0 300 220"><rect fill="#1C201E" height="220" width="300"></rect><path d="M0 170c80-50 160-50 300 0v50H0z" fill="#FFFFFF"></path><path d="M0 195c100-30 200-30 300 0v25H0z" fill="#4A524E"></path></svg><figcaption data-k="k69">Aménagement</figcaption></figure>
+<figure><svg aria-hidden="true" data-img="g4" viewbox="0 0 300 220"><rect fill="#1C201E" height="220" width="300"></rect><rect fill="#4A524E" height="60" width="300" y="160"></rect><path d="M60 160l50-70 40 70zM160 160l40-50 60 50z" fill="#FFFFFF"></path></svg><figcaption data-k="k70">Terrassement</figcaption></figure>
 </div>
 <a class="btn" data-k="k71" href="#contact">Parlez-nous de votre chantier</a>
 </div>
@@ -337,6 +341,9 @@ fetch('content.json?'+Date.now()).then(function(r){return r.ok?r.json():{}}).cat
   document.querySelectorAll('[data-k]').forEach(function(e){var v=T[e.dataset.k];if(v==null)return;e.textContent='';v.split('\n').forEach(function(l,i){if(i)e.appendChild(document.createElement('br'));e.appendChild(document.createTextNode(l));});});
   document.querySelectorAll('a[href^="tel:"],a[href^="mailto:"]').forEach(function(a){a.setAttribute('href',rep(a.getAttribute('href')));if(!a.dataset.k)a.textContent=rep(a.textContent);});
   if(S.email)window.SITE_MAIL=S.email;
+  var I=c.images||{};Object.keys(I).forEach(function(k){var e=document.querySelector('[data-img="'+k+'"]');if(!e||!/^images\/[\w.-]+$/.test(I[k]))return;
+    if(k==='hero'){e.style.background='linear-gradient(180deg,rgba(5,6,5,.6),rgba(5,6,5,.88)),url('+I[k]+') center/cover';var b=e.querySelector('svg.bg');if(b)b.remove();return;}
+    var im=new Image();im.src=I[k];im.alt=k==='logo'?'Logo':'';im.className='ph';e.replaceWith(im);});
   if(S.goat){var g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://'+S.goat+'.goatcounter.com/count');document.head.appendChild(g);}
 });
 </script>
